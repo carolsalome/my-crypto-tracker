@@ -52,21 +52,18 @@ function CoinDetail() {
           </div>
 
           {/* Cards de Preço (Grid 1x1 no mobile, 1x2 no desktop) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-            <div className="bg-gray-800/40 p-6 rounded-2xl border border-gray-700/50 flex flex-col justify-center">
-              <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Current Price</p>
-              <p className="text-2xl md:text-3xl font-bold font-mono">
-                ${coin.market_data.current_price.usd.toLocaleString()}
-              </p>
-            </div>
-            
-            <div className="bg-gray-800/40 p-6 rounded-2xl border border-gray-700/50 flex flex-col justify-center">
-              <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Market Cap</p>
-              <p className="text-2xl md:text-3xl font-bold font-mono">
-                ${coin.market_data.market_cap.usd.toLocaleString()}
-              </p>
-            </div>
-          </div>
+          <div className="grid grid-cols-2 gap-4 mb-8">
+  <div className="bg-gray-800/40 p-4 rounded-xl border border-gray-700">
+    <p className="text-gray-400 text-[10px] uppercase">Price</p>
+    <p className="text-xl font-bold font-mono">${coin.market_data.current_price.usd.toLocaleString()}</p>
+  </div>
+  <div className="bg-gray-800/40 p-4 rounded-xl border border-gray-700">
+    <p className="text-gray-400 text-[10px] uppercase">Market Cap</p>
+    <p className="text-xl font-bold font-mono text-ellipsis overflow-hidden">
+        ${coin.market_data.market_cap.usd.toLocaleString()}
+    </p>
+  </div>
+</div>
 
           {/* Área do Gráfico */}
           <div className="mt-8">
